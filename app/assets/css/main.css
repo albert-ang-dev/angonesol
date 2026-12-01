@@ -1,0 +1,28 @@
+/* Global brand tokens + shared helpers (loaded after Bootstrap) */
+:root {
+  --brand: #058a9c;
+  --brand-dark: #04717f;
+  --brand-soft: #e6f4f6;
+  --ink: #3b4048;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep anchored sections from hiding under the fixed navbar */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+.btn-brand {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.btn-brand:hover,
+.btn-brand:focus-visible {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #fff;
+}
