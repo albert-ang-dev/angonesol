@@ -1,6 +1,10 @@
 <template>
-  <div>
+  <div id="top" class="d-flex flex-column min-vh-100">
     <NuxtRouteAnnouncer />
-    <NuxtPage />
+    <SiteNavbar />
+    <div class="flex-grow-1">
+      <NuxtPage />
+    </div>
+    <SiteFooter />
   </div>
 </template>

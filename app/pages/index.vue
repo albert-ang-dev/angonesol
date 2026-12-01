@@ -1,9 +1,10 @@
 <template>
-  <div id="top">
-    <SiteNavbar />
-    <main>
-      <HeroSection />
-      <ServicesSection />
-    </main>
-  </div>
+  <main>
+    <HeroSection />
+    <ServicesSection />
+    <ShowcaseSection />
+    <ProcessSection />
+    <AboutSection />
+    <ContactSection />
+  </main>
 </template>

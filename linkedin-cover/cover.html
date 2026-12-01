@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; }
+  .cover {
+    position: relative;
+    width: 1584px;
+    height: 396px;
+    overflow: hidden;
+    background: linear-gradient(120deg, #ffffff 0%, #f6f8f9 55%, #e6f4f6 100%);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  /* Diagonal bands echoing the "A" mark of the logo */
+  .band { position: absolute; top: -40px; height: 520px; transform: skewX(-28deg); }
+  .b1 { left: 140px;  width: 90px;  background: #058a9c; }
+  .b2 { left: 260px;  width: 34px;  background: #3b4048; }
+  .b3 { left: 330px;  width: 12px;  background: #058a9c; opacity: .45; }
+  .b4 { left: 1460px; width: 260px; background: #058a9c; opacity: .08; }
+  .b5 { left: 1400px; width: 14px;  background: #058a9c; opacity: .25; }
+
+  /* Content sits right of centre so the profile photo (bottom-left) never covers it */
+  .content {
+    position: absolute;
+    left: 640px;
+    top: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .name {
+    margin: 0;
+    font-size: 84px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1;
+    color: #3b4048;
+  }
+  .rule {
+    width: 96px;
+    height: 5px;
+    margin: 26px 0 28px;
+    background: #058a9c;
+    border-radius: 3px;
+  }
+  /* The logo PNG is a 4000x4000 square with lots of padding:
+     crop to the band holding the mark + wordmark (x 155-3867, y 1530-2468). */
+  .logo {
+    width: 520px;
+    height: 131px;
+    background: url('../public/angonesol-transparent-logo.png') no-repeat;
+    background-size: 560.3px 560.3px;
+    background-position: -21.7px -214.3px;
+  }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="band b1"></div>
+    <div class="band b2"></div>
+    <div class="band b3"></div>
+    <div class="band b4"></div>
+    <div class="band b5"></div>
+    <div class="content">
+      <h1 class="name">Albert Ang</h1>
+      <div class="rule"></div>
+      <div class="logo" role="img" aria-label="ANGONESOL"></div>
+    </div>
+  </div>
+</body>
+</html>

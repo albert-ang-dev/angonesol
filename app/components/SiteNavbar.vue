@@ -1,9 +1,11 @@
 <script setup lang="ts">
 const links = [
-  { label: 'Home', href: '#top' },
-  { label: 'Solutions', href: '#solutions' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' }
+  { label: 'Home', href: '/#top' },
+  { label: 'Solutions', href: '/#solutions' },
+  { label: 'Showcase', href: '/#showcase' },
+  { label: 'Process', href: '/#process' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' }
 ]
 
 const menuOpen = ref(false)
@@ -21,8 +23,10 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 
 const closeMenu = () => (menuOpen.value = false)
 
-// Solid white bar once scrolled, or when the mobile menu is open
-const solid = computed(() => scrolled.value || menuOpen.value)
+// Transparent only over the home-page hero; solid when scrolled,
+// when the mobile menu is open, or on any other page (privacy, terms...)
+const route = useRoute()
+const solid = computed(() => scrolled.value || menuOpen.value || route.path !== '/')
 </script>
 
 <template>
@@ -32,7 +36,7 @@ const solid = computed(() => scrolled.value || menuOpen.value)
     aria-label="Main navigation"
   >
     <div class="container">
-      <a class="navbar-brand p-0" href="#top" aria-label="ANGONESOL home" @click="closeMenu">
+      <a class="navbar-brand p-0" href="/#top" aria-label="ANGONESOL home" @click="closeMenu">
         <span class="brand-logo" role="img" aria-label="ANGONESOL"></span>
       </a>
 
@@ -48,14 +52,14 @@ const solid = computed(() => scrolled.value || menuOpen.value)
       </button>
 
       <div id="mainNav" class="collapse navbar-collapse" :class="{ show: menuOpen }">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 py-3 py-lg-0">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 gap-xl-2 py-3 py-lg-0">
           <li v-for="link in links" :key="link.href" class="nav-item">
-            <a class="nav-link fw-semibold px-lg-3" :href="link.href" @click="closeMenu">
+            <a class="nav-link fw-semibold px-lg-2 px-xl-3" :href="link.href" @click="closeMenu">
               {{ link.label }}
             </a>
           </li>
           <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <a href="#contact" class="btn btn-brand px-4" @click="closeMenu">Discuss a Project</a>
+            <a href="/#contact" class="btn btn-brand text-nowrap px-4" @click="closeMenu">Discuss a Project</a>
           </li>
         </ul>
       </div>
