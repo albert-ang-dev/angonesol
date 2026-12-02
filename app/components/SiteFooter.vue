@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import { hasShowcase } from '~/data/showcase'
+
 const links = [
   { label: 'Solutions', href: '/#solutions' },
   { label: 'Showcase', href: '/#showcase' },
   { label: 'Process', href: '/#process' },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' }
-]
+].filter((link) => link.href !== '/#showcase' || hasShowcase)
 </script>
 
 <template>

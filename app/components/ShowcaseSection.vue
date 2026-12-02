@@ -1,152 +1,112 @@
 <script setup lang="ts">
-/*
- * PLACEHOLDER CASE STUDIES
- * Every project, client and number below is sample content.
- * Replace each entry with a real project (and real, verifiable results)
- * before the site goes live.
- */
-type Project = {
+import {
+  studioProjects,
+  clientProjects,
+  type ShowcaseProject,
+  type ShowcaseTrack
+} from '~/data/showcase'
+
+type Group = {
+  id: string
   title: string
-  industry: string
-  track: 'Website' | 'Business App' | 'Founder MVP'
-  bottleneck: string
-  solution: string
-  result: string
-  metric: { value: string; label: string }
-  stack: string[]
+  intro: string
+  labels: { problem: string; solution: string; result: string }
+  projects: ShowcaseProject[]
 }
 
-const projects: Project[] = [
+const trackClass: Record<ShowcaseTrack, string> = {
+  'Studio Product': 'is-studio',
+  Website: 'is-website',
+  'Business App': 'is-business',
+  'Founder MVP': 'is-founder'
+}
+
+const allGroups: Group[] = [
   {
-    title: 'Lead-Generating Business Website',
-    industry: 'Landscaping & Outdoor Services',
-    track: 'Website',
-    bottleneck:
-      'An outdated, slow website that looked broken on phones, never showed up in local search, and sent almost no inquiries.',
-    solution:
-      'A fast, mobile-first website with service-area pages, a project gallery, an online quote request form, and local SEO setup.',
-    result:
-      'The business now appears for local searches in its service area, and quote requests arrive through the site instead of only by word of mouth.',
-    metric: { value: '3×', label: 'more online quote requests' },
-    stack: ['Nuxt', 'Headless CMS', 'Google Business Profile']
+    id: 'studio',
+    title: 'In Studio Projects',
+    intro: 'Products we design, build, and run ourselves, born from problems we see small businesses face every day.',
+    labels: { problem: 'The Problem', solution: "What We're Building", result: 'Where It Stands' },
+    projects: studioProjects
   },
   {
-    title: 'Booking & Dispatch Engine',
-    industry: 'Home Services (HVAC)',
-    track: 'Business App',
-    bottleneck:
-      'Jobs were booked over phone and text, then copied onto a whiteboard. Double-bookings and missed appointments were weekly occurrences.',
-    solution:
-      'An online booking engine with live technician calendars, automated dispatch, and SMS reminders for customers.',
-    result:
-      'Scheduling moved out of the office whiteboard and into one system the whole team trusts, saving the office manager ~12 hours a week.',
-    metric: { value: '70%', label: 'fewer scheduling errors' },
-    stack: ['Nuxt', 'Node.js', 'PostgreSQL', 'Twilio']
-  },
-  {
-    title: 'Inventory & Operations Dashboard',
-    industry: 'Multi-Location Retail',
-    track: 'Business App',
-    bottleneck:
-      'Each store tracked stock in its own spreadsheet. Nobody had a real-time view, so popular items ran out while others gathered dust.',
-    solution:
-      'A central inventory dashboard synced with the POS system, with low-stock alerts and transfer requests between locations.',
-    result:
-      'Owners see stock levels across every location in one place and reorder before shelves go empty.',
-    metric: { value: '45%', label: 'reduction in stockouts' },
-    stack: ['Vue', 'Laravel', 'MySQL', 'POS API']
-  },
-  {
-    title: 'Automated Quoting Tool',
-    industry: 'Custom Fabrication',
-    track: 'Business App',
-    bottleneck:
-      'Quotes were built by hand in a complex Excel workbook that only one estimator understood, taking 2–3 days per request.',
-    solution:
-      'A web-based quoting tool that applies pricing rules automatically, generates branded PDF quotes, and syncs to the CRM.',
-    result:
-      'Any team member can now produce an accurate quote in minutes, and leads no longer go cold waiting on pricing.',
-    metric: { value: '80%', label: 'faster quote turnaround' },
-    stack: ['Nuxt', 'Node.js', 'PostgreSQL', 'HubSpot API']
-  },
-  {
-    title: 'Local Tutoring Marketplace MVP',
-    industry: 'EdTech Startup',
-    track: 'Founder MVP',
-    bottleneck:
-      'A non-technical founder had a validated waitlist but no product, no technical co-founder, and a shrinking window to launch.',
-    solution:
-      'A full-stack marketplace MVP in 8 weeks: tutor profiles, search, booking, and Stripe payments, architected to scale.',
-    result:
-      'The founder launched to their waitlist on schedule and used early traction data to start investor conversations.',
-    metric: { value: '38%', label: 'of waitlist became active users' },
-    stack: ['Nuxt', 'Supabase', 'Stripe']
-  },
-  {
-    title: 'Property Maintenance SaaS',
-    industry: 'PropTech Startup',
-    track: 'Founder MVP',
-    bottleneck:
-      'Property managers juggled maintenance requests through calls, texts, and sticky notes; the founder needed a product to prove the fix.',
-    solution:
-      'A multi-tenant SaaS platform for tenants to submit requests, managers to assign vendors, and everyone to track progress.',
-    result:
-      'Pilot customers resolved requests faster with full visibility, giving the founder proof points for their pre-seed round.',
-    metric: { value: '50%', label: 'faster request resolution' },
-    stack: ['Vue', 'Node.js', 'PostgreSQL', 'Docker']
+    id: 'client',
+    title: 'Client Projects',
+    intro: 'Websites, web apps, and MVPs built for businesses and founders, and the impact they had.',
+    labels: { problem: 'The Bottleneck', solution: 'What We Built', result: 'The Result' },
+    projects: clientProjects
   }
 ]
+
+const groups = allGroups.filter((group) => group.projects.length > 0)
 </script>
 
 <template>
-  <section id="showcase" class="showcase py-5">
+  <section v-if="groups.length" id="showcase" class="showcase py-5">
     <div class="container py-lg-5">
       <div class="text-center mb-5 mx-auto section-intro">
         <p class="eyebrow text-uppercase fw-bold mb-2">Solution Showcase</p>
-        <h2 class="fw-bold display-6 mb-3">Real bottlenecks. Measurable results.</h2>
+        <h2 class="fw-bold display-6 mb-3">Real problems. Real work.</h2>
         <p class="text-secondary fs-5 mb-0">
-          A look at the problems we've solved, the applications we built, and the impact
-          they had on the businesses and founders behind them.
+          A look at the products we're building in our own studio, and the problems we've
+          solved for the businesses and founders we work with.
         </p>
       </div>
 
-      <div class="row g-4">
-        <div v-for="project in projects" :key="project.title" class="col-md-6 col-lg-4">
-          <article class="project-card card h-100 border-0">
-            <!-- Metric header -->
-            <div
-              class="metric-header p-4"
-              :class="{ 'Founder MVP': 'is-founder', 'Business App': 'is-business', Website: 'is-website' }[project.track]"
-            >
-              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-                <span class="industry small fw-semibold">{{ project.industry }}</span>
-                <span class="track-badge badge rounded-pill">{{ project.track }}</span>
+      <div
+        v-for="group in groups"
+        :key="group.id"
+        :id="`showcase-${group.id}`"
+        class="showcase-group"
+        :aria-labelledby="`showcase-${group.id}-title`"
+        role="region"
+      >
+        <div class="group-head d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
+          <div>
+            <h3 :id="`showcase-${group.id}-title`" class="h3 fw-bold mb-1">{{ group.title }}</h3>
+            <p class="text-secondary mb-0">{{ group.intro }}</p>
+          </div>
+          <span class="group-count small fw-semibold text-nowrap">
+            {{ group.projects.length }} {{ group.projects.length === 1 ? 'project' : 'projects' }}
+          </span>
+        </div>
+
+        <div class="row g-4">
+          <div v-for="project in group.projects" :key="project.title" class="col-md-6 col-lg-4">
+            <article class="project-card card h-100 border-0">
+              <!-- Metric header -->
+              <div
+                class="metric-header p-4"
+                :class="trackClass[project.track]"
+              >
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                  <span class="industry small fw-semibold">{{ project.industry }}</span>
+                  <span class="track-badge badge rounded-pill">{{ project.track }}</span>
+                </div>
+                <div class="metric-value fw-bold">{{ project.metric.value }}</div>
+                <div class="metric-label">{{ project.metric.label }}</div>
               </div>
-              <div class="metric-value fw-bold">{{ project.metric.value }}</div>
-              <div class="metric-label">{{ project.metric.label }}</div>
-            </div>
 
-            <div class="card-body p-4 d-flex flex-column">
-              <h3 class="h5 fw-bold mb-4">{{ project.title }}</h3>
+              <div class="card-body p-4 d-flex flex-column">
+                <h4 class="h5 fw-bold mb-4">{{ project.title }}</h4>
 
-              <dl class="story mb-4">
-                <div class="story-item">
-                  <dt><span class="dot dot-problem"></span>The Bottleneck</dt>
-                  <dd>{{ project.bottleneck }}</dd>
-                </div>
-                <div class="story-item">
-                  <dt><span class="dot dot-solution"></span>What We Built</dt>
-                  <dd>{{ project.solution }}</dd>
-                </div>
-                <div class="story-item">
-                  <dt><span class="dot dot-result"></span>The Result</dt>
-                  <dd>{{ project.result }}</dd>
-                </div>
-              </dl>
-
-
-            </div>
-          </article>
+                <dl class="story mb-4">
+                  <div class="story-item">
+                    <dt><span class="dot dot-problem"></span>{{ group.labels.problem }}</dt>
+                    <dd>{{ project.bottleneck }}</dd>
+                  </div>
+                  <div class="story-item">
+                    <dt><span class="dot dot-solution"></span>{{ group.labels.solution }}</dt>
+                    <dd>{{ project.solution }}</dd>
+                  </div>
+                  <div class="story-item">
+                    <dt><span class="dot dot-result"></span>{{ group.labels.result }}</dt>
+                    <dd>{{ project.result }}</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
 
@@ -189,6 +149,25 @@ const projects: Project[] = [
 }
 .metric-header.is-business {
   background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+}
+.showcase-group + .showcase-group {
+  margin-top: 4.5rem;
+}
+
+.group-head {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eceef0;
+}
+
+.group-count {
+  color: var(--brand);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background-color: var(--brand-soft);
+}
+
+.metric-header.is-studio {
+  background: linear-gradient(135deg, #2b8a6e 0%, #1f6b55 100%);
 }
 .metric-header.is-website {
   background: linear-gradient(135deg, #0e7490 0%, #0b5c74 100%);

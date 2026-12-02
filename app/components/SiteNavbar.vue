@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { hasShowcase } from '~/data/showcase'
+
 const links = [
   { label: 'Home', href: '/#top' },
   { label: 'Solutions', href: '/#solutions' },
@@ -6,7 +8,7 @@ const links = [
   { label: 'Process', href: '/#process' },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' }
-]
+].filter((link) => link.href !== '/#showcase' || hasShowcase)
 
 const menuOpen = ref(false)
 const scrolled = ref(false)

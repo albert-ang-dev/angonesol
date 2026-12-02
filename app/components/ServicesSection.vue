@@ -18,16 +18,16 @@ const tracks: Track[] = [
     audience: 'For Small & Medium Businesses',
     title: 'Business Websites',
     focus:
-      'A fast, professional website that tells customers who you are, shows up in local search, and turns visitors into calls, bookings, and quote requests.',
+      'A fast, professional website built for your business, drawing on design patterns proven to turn visitors into calls, bookings, and quote requests, and optimized for local search.',
     examples: [
-      'Custom-designed, mobile-first websites',
+      'Custom-built, mobile-first websites',
+      'Designs informed by proven, high-converting layouts',
       'Local SEO & Google Business Profile setup',
       'Contact, quote & booking forms',
-      'Easy content updates you can make yourself',
       'Hosting, security & ongoing care plans'
     ],
     pitch:
-      'No cookie-cutter templates or page-builder bloat—a site built for your business that loads fast, ranks well, and grows with you.',
+      'Proven design ideas, built for you. You own the code, the content, and the data, with no page-builder lock-in.',
     cta: 'Get a Website',
     variant: 'deep'
   },
