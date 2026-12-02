@@ -8,13 +8,32 @@ type Track = {
   examples: string[]
   pitch: string
   cta: string
-  variant: 'brand' | 'ink'
+  variant: 'deep' | 'brand' | 'ink'
 }
 
 const tracks: Track[] = [
   {
-    id: 'smb',
+    id: 'websites',
     label: 'Track A',
+    audience: 'For Small & Medium Businesses',
+    title: 'Business Websites',
+    focus:
+      'A fast, professional website that tells customers who you are, shows up in local search, and turns visitors into calls, bookings, and quote requests.',
+    examples: [
+      'Custom-designed, mobile-first websites',
+      'Local SEO & Google Business Profile setup',
+      'Contact, quote & booking forms',
+      'Easy content updates you can make yourself',
+      'Hosting, security & ongoing care plans'
+    ],
+    pitch:
+      'No cookie-cutter templates or page-builder bloat—a site built for your business that loads fast, ranks well, and grows with you.',
+    cta: 'Get a Website',
+    variant: 'deep'
+  },
+  {
+    id: 'smb',
+    label: 'Track B',
     audience: 'For Small & Medium Businesses',
     title: 'Custom Web Apps & Internal Tools',
     focus:
@@ -33,7 +52,7 @@ const tracks: Track[] = [
   },
   {
     id: 'founders',
-    label: 'Track B',
+    label: 'Track C',
     audience: 'For Founders',
     title: 'Founder Collaborations & MVP Product Studio',
     focus:
@@ -57,25 +76,31 @@ const tracks: Track[] = [
     <div class="container py-lg-5">
       <div class="text-center mb-5 mx-auto section-intro">
         <p class="eyebrow text-uppercase fw-bold mb-2">Solutions</p>
-        <h2 class="fw-bold display-6 mb-3">Two ways we help you build</h2>
+        <h2 class="fw-bold display-6 mb-3">Three ways we help you build</h2>
         <p class="text-secondary fs-5 mb-0">
-          Whether you're scaling an established business or launching something new,
-          we build software that fits the job.
+          Whether you need a website that brings in customers, software that runs your
+          operations, or a brand-new product, we build what fits the job.
         </p>
       </div>
 
       <div class="row g-4">
-        <div v-for="track in tracks" :key="track.id" class="col-lg-6">
+        <div v-for="track in tracks" :key="track.id" class="col-lg-4">
           <article class="track-card card h-100 border-0" :class="`track-${track.variant}`">
-            <div class="card-body p-4 p-xl-5 d-flex flex-column">
+            <div class="card-body p-4 d-flex flex-column">
               <div class="d-flex align-items-center gap-3 mb-4">
                 <span class="track-icon" aria-hidden="true">
-                  <!-- Track A: layout/dashboard icon -->
-                  <svg v-if="track.id === 'smb'" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- Websites: browser window icon -->
+                  <svg v-if="track.id === 'websites'" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="M2 9h20M6 6.5h.01M9 6.5h.01" />
+                    <path d="M9 14.5l-2 1.5 2 1.5M15 14.5l2 1.5-2 1.5" />
+                  </svg>
+                  <!-- Web apps: layout/dashboard icon -->
+                  <svg v-else-if="track.id === 'smb'" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="2" />
                     <path d="M3 9h18M9 21V9" />
                   </svg>
-                  <!-- Track B: rocket icon -->
+                  <!-- Founders: rocket icon -->
                   <svg v-else viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
                     <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
@@ -106,7 +131,7 @@ const tracks: Track[] = [
               </blockquote>
 
               <div class="mt-auto">
-                <a href="#contact" class="btn btn-lg px-4" :class="track.variant === 'brand' ? 'btn-brand' : 'btn-dark'">
+                <a href="#contact" class="btn btn-lg px-4" :class="{ brand: 'btn-brand', ink: 'btn-dark', deep: 'btn-deep' }[track.variant]">
                   {{ track.cta }}
                 </a>
               </div>
@@ -144,6 +169,22 @@ const tracks: Track[] = [
 .track-ink {
   --accent: var(--ink);
   --accent-soft: #eceef0;
+}
+.track-deep {
+  --accent: #0b5c74;
+  --accent-soft: #e5f0f4;
+}
+
+.btn-deep {
+  background-color: #0b5c74;
+  border-color: #0b5c74;
+  color: #fff;
+}
+.btn-deep:hover,
+.btn-deep:focus-visible {
+  background-color: #084a5e;
+  border-color: #084a5e;
+  color: #fff;
 }
 
 .track-card:hover {

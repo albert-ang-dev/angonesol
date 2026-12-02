@@ -34,9 +34,10 @@ const pillars = [
             creation.
           </p>
           <p class="text-secondary mb-4">
-            For growing businesses, that means untangling the spreadsheets, disconnected
-            tools, and manual workflows that quietly drain your team's time, and replacing
-            them with software built around how you actually operate.
+            For growing businesses, that means a website that earns customers' trust and
+            brings in leads, and untangling the spreadsheets, disconnected tools, and manual
+            workflows that quietly drain your team's time with software built around how
+            you actually operate.
           </p>
           <p class="text-secondary mb-0">
             For founders, it means a hands-on engineering partner who helps you validate,

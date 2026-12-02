@@ -1,9 +1,10 @@
 <script setup lang="ts">
-type Role = 'business' | 'founder' | ''
+type Role = 'website' | 'business' | 'founder' | ''
 
 const roles = [
-  { value: 'business', label: 'Small / Medium Business', hint: 'Streamline operations' },
-  { value: 'founder', label: 'Founder / Startup', hint: 'Build a new product' }
+  { value: 'website', label: 'A Website', hint: 'Win customers online' },
+  { value: 'business', label: 'A Web App', hint: 'Streamline operations' },
+  { value: 'founder', label: 'An MVP', hint: 'Build a new product' }
 ] as const
 
 const form = reactive({
@@ -49,8 +50,8 @@ async function submit() {
           <p class="eyebrow text-uppercase fw-bold mb-2">Start a Conversation</p>
           <h2 class="fw-bold display-6 mb-4">Let's talk about what you're building.</h2>
           <p class="text-secondary fs-5 mb-4">
-            Whether it's a workflow that's holding your team back or a product idea you're
-            ready to bring to life, tell us a little about it and we'll follow up to set up
+            Whether you need a new website, a fix for a workflow that's holding your team
+            back, or a product idea brought to life, tell us a little about it and we'll follow up to set up
             a conversation.
           </p>
           <ul class="list-unstyled mb-0 contact-points">
@@ -106,9 +107,9 @@ async function submit() {
                 </div>
 
                 <fieldset class="col-12">
-                  <legend class="form-label fw-semibold fs-6 mb-2">I am a…</legend>
+                  <legend class="form-label fw-semibold fs-6 mb-2">I'm looking for…</legend>
                   <div class="row g-3">
-                    <div v-for="role in roles" :key="role.value" class="col-sm-6">
+                    <div v-for="role in roles" :key="role.value" class="col-md-4">
                       <input
                         :id="`inq-role-${role.value}`"
                         v-model="form.role"

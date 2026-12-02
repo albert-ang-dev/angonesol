@@ -8,7 +8,7 @@
  *   - a form backend (Formspree, Basin)
  *   - a CRM / database insert
  */
-const ROLES = ['business', 'founder'] as const
+const ROLES = ['website', 'business', 'founder'] as const
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export default defineEventHandler(async (event) => {

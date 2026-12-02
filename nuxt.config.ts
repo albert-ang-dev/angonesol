@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   css: ['bootstrap/dist/css/bootstrap.min.css', '~/assets/css/main.css'],
   app: {
     head: {
-      title: 'ANGONESOL | Custom Web Applications',
+      title: 'ANGONESOL | Websites & Custom Web Applications',
       link: [
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
         { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png' },

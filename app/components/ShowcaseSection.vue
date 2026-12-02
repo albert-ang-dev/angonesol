@@ -8,7 +8,7 @@
 type Project = {
   title: string
   industry: string
-  track: 'Business App' | 'Founder MVP'
+  track: 'Website' | 'Business App' | 'Founder MVP'
   bottleneck: string
   solution: string
   result: string
@@ -17,6 +17,19 @@ type Project = {
 }
 
 const projects: Project[] = [
+  {
+    title: 'Lead-Generating Business Website',
+    industry: 'Landscaping & Outdoor Services',
+    track: 'Website',
+    bottleneck:
+      'An outdated, slow website that looked broken on phones, never showed up in local search, and sent almost no inquiries.',
+    solution:
+      'A fast, mobile-first website with service-area pages, a project gallery, an online quote request form, and local SEO setup.',
+    result:
+      'The business now appears for local searches in its service area, and quote requests arrive through the site instead of only by word of mouth.',
+    metric: { value: '3×', label: 'more online quote requests' },
+    stack: ['Nuxt', 'Headless CMS', 'Google Business Profile']
+  },
   {
     title: 'Booking & Dispatch Engine',
     industry: 'Home Services (HVAC)',
@@ -55,19 +68,6 @@ const projects: Project[] = [
       'Any team member can now produce an accurate quote in minutes, and leads no longer go cold waiting on pricing.',
     metric: { value: '80%', label: 'faster quote turnaround' },
     stack: ['Nuxt', 'Node.js', 'PostgreSQL', 'HubSpot API']
-  },
-  {
-    title: 'Secure Client Portal',
-    industry: 'Accounting & Bookkeeping',
-    track: 'Business App',
-    bottleneck:
-      'Client documents arrived scattered across email threads, and staff spent hours answering "where are we on my file?" messages.',
-    solution:
-      'A secure client portal for document uploads, real-time engagement status tracking, and e-signatures.',
-    result:
-      'Clients self-serve their status and upload files in one place, freeing staff to focus on billable work.',
-    metric: { value: '60%', label: 'fewer status-check emails' },
-    stack: ['Vue', 'Node.js', 'PostgreSQL', 'AWS S3']
   },
   {
     title: 'Local Tutoring Marketplace MVP',
@@ -116,7 +116,7 @@ const projects: Project[] = [
             <!-- Metric header -->
             <div
               class="metric-header p-4"
-              :class="project.track === 'Founder MVP' ? 'is-founder' : 'is-business'"
+              :class="{ 'Founder MVP': 'is-founder', 'Business App': 'is-business', Website: 'is-website' }[project.track]"
             >
               <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
                 <span class="industry small fw-semibold">{{ project.industry }}</span>
@@ -151,7 +151,7 @@ const projects: Project[] = [
       </div>
 
       <div class="text-center mt-5">
-        <p class="text-secondary mb-3">Have a bottleneck slowing your team down?</p>
+        <p class="text-secondary mb-3">Need a website that works, or a bottleneck slowing your team down?</p>
         <a href="#contact" class="btn btn-brand btn-lg px-4">Discuss a Project</a>
       </div>
     </div>
@@ -189,6 +189,9 @@ const projects: Project[] = [
 }
 .metric-header.is-business {
   background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+}
+.metric-header.is-website {
+  background: linear-gradient(135deg, #0e7490 0%, #0b5c74 100%);
 }
 .metric-header.is-founder {
   background: linear-gradient(135deg, #4a505a 0%, var(--ink) 100%);

@@ -17,7 +17,7 @@ const links = [
             <span class="footer-logo" role="img" aria-label="ANGONESOL"></span>
           </a>
           <p class="footer-tagline mb-0">
-            Custom web applications for growing businesses and ambitious founders.
+            Websites and custom web applications for growing businesses and ambitious founders.
           </p>
         </div>
         <div class="col-lg-7">
