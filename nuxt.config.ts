@@ -3,6 +3,13 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['bootstrap/dist/css/bootstrap.min.css', '~/assets/css/main.css'],
+  runtimeConfig: {
+    public: {
+      // Formspree form ID for the contact form (the part after /f/ in your form's endpoint).
+      // Set it here, or with the NUXT_PUBLIC_FORMSPREE_ID environment variable.
+      formspreeId: 'xljbqqno'
+    }
+  },
   app: {
     head: {
       title: 'ANGONESOL | Websites & Custom Web Applications',

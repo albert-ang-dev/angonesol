@@ -29,14 +29,38 @@ function validate() {
   return Object.keys(errors).length === 0
 }
 
+// Formspree form ID, e.g. "xyzabcde" from https://formspree.io/f/xyzabcde
+const formspreeId = useRuntimeConfig().public.formspreeId
+
 async function submit() {
   if (!validate()) return
+
+  // Bots fill the hidden field: pretend success without sending anything.
+  if (form.website) {
+    status.value = 'sent'
+    return
+  }
+
   status.value = 'sending'
   try {
-    await $fetch('/api/inquiry', { method: 'POST', body: { ...form } })
+    if (!formspreeId) throw new Error('Formspree form ID is not configured')
+
+    const lookingFor = roles.find((r) => r.value === form.role)?.label ?? form.role
+    await $fetch(`https://formspree.io/f/${formspreeId}`, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: {
+        name: form.name.trim(),
+        email: form.email.trim(), // Formspree uses this as the Reply-To address
+        lookingFor,
+        message: form.message.trim(),
+        _subject: `New inquiry (${lookingFor}) from ${form.name.trim()}`
+      }
+    })
     status.value = 'sent'
     Object.assign(form, { name: '', email: '', role: '', message: '', website: '' })
-  } catch {
+  } catch (error) {
+    console.error('[contact form]', error)
     status.value = 'error'
   }
 }
@@ -154,7 +178,7 @@ async function submit() {
 
                 <div class="col-12">
                   <div v-if="status === 'error'" class="alert alert-danger py-2" role="alert">
-                    Something went wrong sending your message. Please try again.
+                    Something went wrong sending your message. Please try again in a moment.
                   </div>
                   <button type="submit" class="btn btn-brand btn-lg w-100" :disabled="status === 'sending'">
                     <span v-if="status === 'sending'" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
