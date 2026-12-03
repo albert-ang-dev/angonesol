@@ -30,7 +30,7 @@ function validate() {
 }
 
 // Formspree form ID, e.g. "xyzabcde" from https://formspree.io/f/xyzabcde
-const formspreeId = useRuntimeConfig().public.formspreeId
+const formspreeId = ref("xljbqqno");
 
 async function submit() {
   if (!validate()) return
