@@ -1,5 +1,9 @@
 <script setup lang="ts">
-useHead({ title: 'Privacy Policy | ANGONESOL' })
+usePageSeo({
+  title: 'Privacy Policy | ANGONESOL',
+  description: 'How ANGONESOL LLC handles information you submit through angonesol.com, including the contact form.',
+  path: '/privacy'
+})
 </script>
 
 <template>

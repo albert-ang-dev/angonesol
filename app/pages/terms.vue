@@ -1,5 +1,9 @@
 <script setup lang="ts">
-useHead({ title: 'Terms of Use | ANGONESOL' })
+usePageSeo({
+  title: 'Terms of Use | ANGONESOL',
+  description: 'The terms that govern your use of angonesol.com, the website of ANGONESOL LLC.',
+  path: '/terms'
+})
 
 const lastUpdated = 'December 2, 2026'
 
